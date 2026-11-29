@@ -1,0 +1,33 @@
+name: WorldBackup
+version: 1.0.0
+main: com.backup.WorldBackupPlugin
+api-version: 1.16
+folia-supported: true
+description: 高性能中文世界备份插件，支持 GUI 与命令，完美兼容 Folia 26.3，zip64 + 智能增量压缩。
+author: WorldBackupBuilder
+prefix: WorldBackup
+load: POSTWORLD
+
+commands:
+  backup:
+    description: 世界备份主命令（打开 GUI 或执行子命令）
+    aliases: [世界备份, wb, wbackup]
+    usage: /backup [help|now|status|list|gui]
+  backupadmin:
+    description: 备份高级管理（保留策略/文件管理）
+    aliases: [备份管理, wba]
+    usage: /backupadmin [reload|on|off|clean|help]
+
+permissions:
+  backup.use:
+    description: 允许使用备份 GUI 与查看备份列表
+    default: op
+  backup.now:
+    description: 允许手动触发备份
+    default: op
+  backup.admin:
+    description: 允许修改配置与管理备份文件
+    default: op
+  backup.notify:
+    description: 接收自动备份广播通知
+    default: op

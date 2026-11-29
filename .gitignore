@@ -1,0 +1,25 @@
+# ===== Maven 构建产物 / 缓存 =====
+target/
+*.class
+
+# ===== 编译输出 jar（由 mvn package 重新生成）=====
+*.jar
+!lib/*.jar
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 日志 / 临时文件 =====
+*.log
+*.tmp
+*.bak

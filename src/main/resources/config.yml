@@ -1,0 +1,78 @@
+# ============================================================
+#  WorldBackup - 世界存档备份插件配置
+#  目标核心: Folia 26.3 / Java 25   作者: WorldBackupBuilder
+#  所有配置项均可通过 /backup gui 在游戏内修改
+# ============================================================
+
+general:
+  # 是否启用插件（关闭后自动备份与命令均不可用）
+  enabled: true
+  # 语言（当前仅内置简体中文）
+  language: zh_CN
+  # 调试模式（输出详细日志，排错时开启）
+  debug: false
+
+schedule:
+  # 自动备份间隔（分钟），默认 30 分钟
+  interval-minutes: 30
+  # 服务器启动后是否立即执行一次备份
+  backup-on-startup: false
+  # 服务器启动后延迟多少秒开始第一次自动备份（防止启动卡顿）
+  initial-delay-seconds: 60
+  # 无人在线时是否跳过自动备份（节省资源）
+  skip-when-empty: false
+  # 是否使用真实时钟对齐（true=按固定周期，false=重启后重新计时）
+  align-to-clock: false
+
+content:
+  # 是否备份所有世界（world / world_nether / world_the_end 等）
+  include-worlds: true
+  # 指定要备份的世界文件夹名（include-worlds 为 false 时生效，大小写敏感）
+  worlds: []
+  # 是否备份插件文件夹（plugins）
+  include-plugins: false
+  # 是否备份服务端根目录配置文件（server.properties / bukkit.yml / spigot.yml / paper-world-defaults.yml 等）
+  include-root-config: true
+  # 是否备份世界以外的文件夹（如自定义文件夹）
+  extra-folders: []
+
+storage:
+  # 备份文件输出目录（相对于服务端根目录）
+  folder: "plugins/WorldBackup/backups"
+  # 备份文件名前缀
+  name-prefix: "backup_"
+  # 时间格式（SimpleDateFormat 兼容），默认 年-月-日_时-分-秒
+  time-format: "yyyy-MM-dd_HH-mm-ss"
+  # 备份完成后是否校验压缩包完整性（强烈建议开启）
+  verify-archive: true
+  # 是否使用原子写入（先写 .tmp 临时文件再改名，防止中断产生损坏备份）
+  atomic-write: true
+  # 是否记录备份清单（每次备份生成一个 manifest.txt）
+  write-manifest: true
+
+compression:
+  # 压缩级别 0-9：0=仅存储(最快)，6=平衡(默认)，9=极致压缩(最慢最省空间)
+  level: 6
+  # 是否跳过对已压缩文件(.jar/.png/.jpg/.zip/.gz 等)的重复压缩
+  # 开启后可大幅降低 CPU 占用，且几乎不损失压缩率 —— 强烈建议开启
+  skip-compressed: true
+  # 单线程压缩缓冲区大小（KB），越大越快但内存占用越高
+  buffer-kb: 64
+  # 并发压缩线程数（0=自动）
+  threads: 0
+
+retention:
+  # 最多保留多少个备份（0=无限）
+  keep-count: 10
+  # 最多保留多少天的备份（0=无限）
+  keep-days: 0
+  # 是否自动删除过期备份
+  auto-clean: true
+
+notification:
+  # 自动备份时是否广播提示
+  broadcast: true
+  # 手动备份时是否给执行者提示
+  notify-sender: true
+  # 备份开始时是否播放提示音
+  sound: true

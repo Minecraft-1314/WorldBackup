@@ -94,7 +94,7 @@
                 <configuration>
                     <archive>
                         <manifestEntries>
-                            <Built-By>WorldBackupBuilder</Built-By>
+                            <Built-By>Minecraft-1314</Built-By>
                             <Folia-Supported>true</Folia-Supported>
                         </manifestEntries>
                     </archive>

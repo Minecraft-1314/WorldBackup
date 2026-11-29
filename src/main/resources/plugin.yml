@@ -4,7 +4,7 @@ main: com.backup.WorldBackupPlugin
 api-version: 1.16
 folia-supported: true
 description: 高性能中文世界备份插件，支持 GUI 与命令，完美兼容 Folia 26.3，zip64 + 智能增量压缩。
-author: WorldBackupBuilder
+author: Minecraft-1314
 prefix: WorldBackup
 load: POSTWORLD
 
